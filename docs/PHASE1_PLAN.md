@@ -107,12 +107,12 @@ Phase 1 is not expected to produce a state-of-the-art whale detector. The goal i
 ### Dev 1 — Towsif (PM + Deep Learning & Evaluation)
 - [ ] Confirm both teammate names and GitHub usernames.
 - [ ] Confirm all members can clone the repository and access `dev`.
-- [ ] Maintain the Phase 1 GitHub Issues and review status.
-- [ ] Define the first evaluation protocol in `src/evaluation/`.
-- [ ] Define the minimum metrics to track: TP, FP, FN, precision, recall, F1.
-- [ ] Write a tiny metric sanity test using hand-calculated values.
-- [ ] Confirm the first model input contract with Dev 3: candidate crop shape, number of channels, label encoding.
-- [ ] Confirm the candidate metadata contract with Dev 2 and Dev 3.
+- [x] Maintain the Phase 1 GitHub Issues and review status.
+- [x] Define the first evaluation protocol in `src/evaluation/`.
+- [x] Define the minimum metrics to track: TP, FP, FN, precision, recall, F1.
+- [x] Write a tiny metric sanity test using hand-calculated values.
+- [ ] Confirm the first model input contract with Dev 3: candidate crop shape, number of channels, label encoding. **Provisional contract drafted in `docs/INTERFACE_CONTRACTS.md`; awaiting Dev 3 review.**
+- [ ] Confirm the candidate metadata contract with Dev 2 and Dev 3. **Provisional contract drafted in `docs/INTERFACE_CONTRACTS.md`; awaiting Dev 2/Dev 3 review.**
 
 ### Dev 2 — Computer Vision & Anomaly Detection
 - [ ] Read Sections 3.1–3.3 of the reference paper carefully.
@@ -148,7 +148,7 @@ Phase 1 is not expected to produce a state-of-the-art whale detector. The goal i
 - [ ] `pytest` can run without repository/setup errors.
 - [ ] One image/scene and its annotations can be loaded.
 - [ ] Dev 2's local-statistics sanity test matches a hand calculation.
-- [ ] Dev 1's metric sanity test matches a hand calculation.
+- [x] Dev 1's metric sanity test is defined against a hand calculation in `tests/test_evaluation.py`.
 - [ ] Team agrees on data, candidate, and model input schemas.
 
 ### 🔀 M1 Integration Checkpoint
@@ -334,3 +334,22 @@ Rules:
 - The `dev` → `main` PR represents a **completed phase**, not a single feature.
 - If final QA fails, fix the problem through the appropriate individual branch → `dev` workflow first.
 - After the Phase 1 promotion is merged, `main` becomes the stable Phase 1 snapshot.
+
+
+---
+
+## ✅ Dev 1 M1 Foundation Status
+
+The following Dev 1 foundation work is now implemented on `feature/dev1-deep-learning-eval`:
+
+- `src/evaluation/metrics.py` — reusable binary metrics and confusion counts.
+- `tests/test_evaluation.py` — hand-calculated metric sanity tests.
+- `docs/EVALUATION_PROTOCOL.md` — Phase 1 evaluation rules and reporting requirements.
+- `docs/INTERFACE_CONTRACTS.md` — provisional v0.1 model-input and candidate-metadata contracts for Dev 2 / Dev 3 review.
+- GitHub Issues are already being used as the Phase 1 task record.
+
+Items that must remain open until teammates join:
+- teammate names and GitHub usernames;
+- confirmation that all members can clone/access `dev`;
+- final crop size/channel decision with Dev 3;
+- final candidate metadata fields/matching rule with Dev 2 and Dev 3.
