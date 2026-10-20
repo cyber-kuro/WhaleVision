@@ -23,6 +23,7 @@ The project will first reproduce the paper-style statistical candidate generatio
 > **Can a deep-learning classifier reduce false positives produced by statistical anomaly detection while preserving high whale recall?**
 
 - 📋 [Project plan](PROJECT_PLAN.md)
+- ✅ [Phase 1 assignments](docs/PHASE1_PLAN.md)
 - 🏗️ [Architecture](docs/ARCHITECTURE.md)
 - 🧪 [Experiment log](docs/EXPERIMENT_LOG.md)
 - 🤝 [Contribution workflow](CONTRIBUTING.md)
@@ -103,23 +104,23 @@ pip install -r requirements.txt
 
 ## 🌿 Git Workflow
 
-Do not develop directly on `main`.
+WhaleVision uses a three-level branch model:
 
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/your-feature-name
+```text
+individual member branch
+        ↓ Pull Request
+       dev
+        ↓ completed-phase promotion PR
+       main
 ```
 
-After making changes:
+- Members work only on their designated individual branches.
+- All routine PRs target `dev`.
+- `dev` is the integration branch.
+- `main` is the **ship branch** and is updated only after a full phase passes its exit criteria.
+- Do not commit directly to `dev` or `main`.
 
-```bash
-git add .
-git commit -m "Describe the change clearly"
-git push -u origin feature/your-feature-name
-```
-
-Then open a Pull Request into `main` and request review from at least one teammate.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md) for the exact workflow.
 
 ## 📊 Evaluation
 
