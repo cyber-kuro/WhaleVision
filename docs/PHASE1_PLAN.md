@@ -148,7 +148,7 @@ Phase 1 is not expected to produce a state-of-the-art whale detector. The goal i
 - [ ] `pytest` can run without repository/setup errors.
 - [ ] One image/scene and its annotations can be loaded.
 - [ ] Dev 2's local-statistics sanity test matches a hand calculation.
-- [x] Dev 1's metric sanity test is defined against a hand calculation in `tests/test_evaluation.py`.
+- [x] Dev 1's metric sanity test matches the hand calculation. Verified locally with Python 3.11.9 / pytest 9.0.1: **4 tests passed**.
 - [ ] Team agrees on data, candidate, and model input schemas.
 
 ### 🔀 M1 Integration Checkpoint
@@ -343,7 +343,7 @@ Rules:
 The following Dev 1 foundation work is now implemented on `feature/dev1-deep-learning-eval`:
 
 - `src/evaluation/metrics.py` — reusable binary metrics and confusion counts.
-- `tests/test_evaluation.py` — hand-calculated metric sanity tests.
+- `tests/test_evaluation.py` — hand-calculated metric sanity tests. **Verified: 4/4 tests passed locally.**
 - `docs/EVALUATION_PROTOCOL.md` — Phase 1 evaluation rules and reporting requirements.
 - `docs/INTERFACE_CONTRACTS.md` — provisional v0.1 model-input and candidate-metadata contracts for Dev 2 / Dev 3 review.
 - GitHub Issues are already being used as the Phase 1 task record.
