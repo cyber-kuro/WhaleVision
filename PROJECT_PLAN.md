@@ -11,6 +11,22 @@ Main research question:
 
 > Can a deep-learning classifier reduce false positives from statistical anomaly detection while preserving high whale recall?
 
+## Branching and Phase Promotion
+
+WhaleVision uses three levels:
+
+```text
+individual member branch → dev → main
+```
+
+- Members work only on their designated individual branches.
+- All member Pull Requests target `dev`.
+- `dev` is the integration branch used during a phase.
+- `main` is the ship branch and is updated only after a complete phase passes its exit criteria.
+- The Project Manager opens the final `dev` → `main` phase-promotion PR.
+
+For detailed individual assignments and milestone checklists, see [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md).
+
 ## Team Roles
 
 ### Dev 1 — Towsif Hassan
@@ -37,59 +53,10 @@ Main research question:
 - Create train/validation/test splits.
 - Add data augmentation and reusable dataset loaders.
 
-## Phase 1 — Setup, Data, and Statistical Baseline
+## Phase 1
 
-### Dev 1
-- [x] Create repository.
-- [x] Define roles and workflow.
-- [ ] Confirm teammate names and GitHub usernames.
-- [ ] Define evaluation protocol.
-- [ ] Create initial metrics module.
+Detailed assignments, manual checks, and integration checkpoints live in [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md).
 
-### Dev 2
-- [ ] Read the paper Methods section carefully.
-- [ ] Implement rolling-window standardization.
-- [ ] Verify local mean/variance on a small test image.
-- [ ] Build anomaly map.
-- [ ] Implement thresholding.
-- [ ] Implement connected components.
-- [ ] Export candidate coordinates and anomaly scores.
+## Later Phases
 
-### Dev 3
-- [ ] Identify the first dataset/scene.
-- [ ] Document source and access method.
-- [ ] Inspect annotation format.
-- [ ] Implement data loader.
-- [ ] Visualize whale annotations.
-- [ ] Define crop format.
-- [ ] Propose train/validation/test split strategy.
-
-### Phase 1 Exit Criteria
-- [ ] All three developers can run the repository locally.
-- [ ] One representative scene is loadable.
-- [ ] Whale annotations can be visualized.
-- [ ] An anomaly map can be generated.
-- [ ] Interesting points can be extracted.
-- [ ] Candidate crops can be produced.
-- [ ] Model input format is agreed upon.
-
-## Phase 2 — Deep Learning
-- [ ] Build a small CNN baseline.
-- [ ] Add training/validation loops.
-- [ ] Plot training curves.
-- [ ] Train at least one transfer-learning model.
-- [ ] Record all runs in the experiment log.
-- [ ] Perform initial error analysis.
-
-## Phase 3 — Integration
-- [ ] Connect anomaly candidates to crop extraction.
-- [ ] Connect crops to the classifier.
-- [ ] Save coordinates, anomaly scores, class probabilities, and predictions.
-- [ ] Run end-to-end inference on held-out imagery.
-
-## Phase 4 — Comparative Evaluation
-Compare:
-1. anomaly detector alone;
-2. anomaly detector + deep-learning classifier.
-
-Report precision, recall, F1, TP, FP, FN, confusion matrix, and qualitative failure cases.
+After Phase 1 is shipped to `main`, new phase work begins from the stable phase snapshot through `dev` and the individual member branches. Later phases can expand model comparisons, tuning, harder imagery, and final report/demo work without changing the branch model.
