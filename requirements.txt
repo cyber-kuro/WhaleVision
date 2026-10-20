@@ -1,0 +1,14 @@
+numpy
+pandas
+matplotlib
+pillow
+opencv-python
+scipy
+scikit-image
+scikit-learn
+torch
+torchvision
+rasterio
+pyyaml
+pytest
+jupyter
