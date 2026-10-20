@@ -218,3 +218,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# WhaleVision: large imagery and generated datasets
+data/raw/
+data/processed/
+data/train/
+data/val/
+data/test/
+*.tif
+*.tiff
+*.jp2
+*.npy
+*.npz
+
+# WhaleVision: model checkpoints and training artifacts
+*.pt
+*.pth
+*.ckpt
+results/checkpoints/
+runs/
+wandb/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
