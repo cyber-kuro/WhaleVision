@@ -12,13 +12,13 @@ Pull the completed Phase 1 `dev` before beginning.
 
 Work using fake data or any temporary folder-structured crop dataset until Dev 3's real dataset is available.
 
-- [ ] Implement reusable training loop.
-- [ ] Implement validation loop.
-- [ ] Use cross-entropy loss for two-class logits.
-- [ ] Add optimizer configuration.
-- [ ] Add epoch logging.
-- [ ] Add checkpoint saving for best validation result.
-- [ ] Add deterministic random seed handling.
+- [x] Implement reusable training loop.
+- [x] Implement validation loop.
+- [x] Use cross-entropy loss for two-class logits.
+- [x] Add optimizer configuration.
+- [x] Add epoch logging.
+- [x] Add checkpoint saving for best validation result.
+- [x] Add deterministic random seed handling.
 - [ ] Save prediction probabilities and labels.
 - [ ] Generate confusion matrix.
 - [ ] Generate precision/recall/F1 table.
@@ -139,3 +139,26 @@ scene_id → x/y → crop → label → model prediction
 - [ ] Training loop runs on real crops.
 - [ ] All unit tests pass.
 - [ ] No train/test leakage found in basic audit.
+
+
+## ✅ Dev 1 Training-Pipeline Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+13 passed in 2.77s
+```
+
+Verified capabilities:
+- isolated baseline CNN;
+- reusable train-one-epoch loop;
+- reusable validation loop with no gradients;
+- CrossEntropyLoss compatibility;
+- deterministic seed helper;
+- precision / recall / F1 per epoch;
+- best-checkpoint saving;
+- training-history capture;
+- tuple/list DataLoader support;
+- future Dev 3 dictionary-batch support.
