@@ -22,8 +22,12 @@ The project will first reproduce the paper-style statistical candidate generatio
 
 > **Can a deep-learning classifier reduce false positives produced by statistical anomaly detection while preserving high whale recall?**
 
+- 🗺️ [Complete roadmap](docs/ROADMAP.md)
 - 📋 [Project plan](PROJECT_PLAN.md)
-- ✅ [Phase 1 assignments](docs/PHASE1_PLAN.md)
+- ✅ [Phase 1 plan](docs/PHASE1_PLAN.md)
+- ✅ [Phase 2 plan](docs/PHASE2_PLAN.md)
+- ✅ [Phase 3 plan](docs/PHASE3_PLAN.md)
+- ✅ [Phase 4 plan](docs/PHASE4_PLAN.md)
 - 🏗️ [Architecture](docs/ARCHITECTURE.md)
 - 🧪 [Experiment log](docs/EXPERIMENT_LOG.md)
 - 🤝 [Contribution workflow](CONTRIBUTING.md)
@@ -120,7 +124,7 @@ individual member branch
 - `main` is the **ship branch** and is updated only after a full phase passes its exit criteria.
 - Do not commit directly to `dev` or `main`.
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md) for the exact workflow.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) for the exact workflow and execution order.
 
 ## 📊 Evaluation
 
@@ -142,4 +146,4 @@ Statistical anomaly detector + deep-learning classifier
 
 ## 🚧 Current Status
 
-**Phase 1 — repository setup, dataset investigation, and paper-baseline reproduction.**
+**Active sprint — independence-first build. Follow [`docs/ROADMAP.md`](docs/ROADMAP.md) and complete each phase gate in order.**
