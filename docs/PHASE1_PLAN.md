@@ -30,16 +30,16 @@ All Phase 1 PRs target `dev`. Do not target `main`.
 - [x] Establish GitHub workflow and planning structure.
 
 ## Complete Independently Now
-- [ ] Create `src/models/baseline_cnn.py`.
-- [ ] Model accepts `[B,3,224,224]`.
-- [ ] Model returns `[B,2]` logits.
-- [ ] Add `tests/test_model.py` using random tensors only.
-- [ ] Verify a forward pass for batch size 1 and batch size >1.
-- [ ] Verify model output contains no shape errors.
-- [ ] Add a tiny fake-data smoke training script or test.
-- [ ] Verify one optimizer step completes and loss is finite.
-- [ ] Add a prediction helper that converts logits to whale probability / predicted class.
-- [ ] Document the model API in code comments/docstrings.
+- [x] Create `src/models/baseline_cnn.py`.
+- [x] Model accepts `[B,3,224,224]`.
+- [x] Model returns `[B,2]` logits.
+- [x] Add `tests/test_model.py` using random tensors only.
+- [x] Verify a forward pass for batch size 1 and batch size >1.
+- [x] Verify model output contains no shape errors.
+- [x] Add a tiny fake-data smoke training script or test.
+- [x] Verify one optimizer step completes and loss is finite.
+- [x] Add a prediction helper that converts logits to whale probability / predicted class.
+- [x] Document the model API in code comments/docstrings.
 
 ### Dev 1 Phase 1 Definition of Done
 
@@ -150,3 +150,24 @@ python -m pytest -v
 - [ ] No large data/checkpoints are committed.
 
 Do not promote to `main` yet unless the team explicitly wants Phase 1 as a stable release snapshot.
+
+
+## ✅ Dev 1 Isolated CNN Verification
+
+Verified locally on 2026-11-23 with:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+9 passed in 3.91s
+```
+
+The passing suite includes:
+- 4 evaluation metric tests;
+- batch-size-1 CNN forward test;
+- larger-batch CNN forward test;
+- probability/prediction helper test;
+- one fake-data backward + optimizer step;
+- invalid-input-shape rejection test.
+
+Dev 1's Phase 1 isolated model foundation is complete.
