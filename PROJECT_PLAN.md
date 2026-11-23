@@ -11,52 +11,118 @@ Main research question:
 
 > Can a deep-learning classifier reduce false positives from statistical anomaly detection while preserving high whale recall?
 
-## Branching and Phase Promotion
+---
 
-WhaleVision uses three levels:
+## Development Strategy — Parallel First, Integrate at Phase Gates
+
+The project is intentionally organized so Dev 1, Dev 2, and Dev 3 can work independently for most of each phase.
 
 ```text
-individual member branch → dev → main
+Dev 1 individual branch ─┐
+Dev 2 individual branch ─┼── reviewed PRs → dev → integration gate
+Dev 3 individual branch ─┘
+                                      │
+                                      ▼
+                            completed phase only
+                                      │
+                                      ▼
+                                    main
 ```
 
-- Members work only on their designated individual branches.
-- All member Pull Requests target `dev`.
-- `dev` is the integration branch used during a phase.
-- `main` is the ship branch and is updated only after a complete phase passes its exit criteria.
-- The Project Manager opens the final `dev` → `main` phase-promotion PR.
+- `main` = ship branch.
+- `dev` = integration branch.
+- individual feature branches = daily development.
+- routine PRs always target `dev`.
+- `dev → main` happens only after a complete phase passes its exit criteria.
 
-For detailed individual assignments and milestone checklists, see [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md).
+The team builds against [`docs/INTERFACE_CONTRACTS.md`](docs/INTERFACE_CONTRACTS.md) so nobody has to wait for another module to exist.
+
+---
 
 ## Team Roles
 
 ### Dev 1 — Towsif Hassan
 **Project Manager + Deep Learning & Evaluation Engineer**
-- Manage project schedule and GitHub workflow.
-- Build/train CNN and transfer-learning models.
-- Track experiments and checkpoints.
-- Compute precision, recall, F1, confusion matrices, false positives, and false negatives.
-- Coordinate integration and final analysis.
+- project coordination and Git workflow;
+- model development;
+- training and validation;
+- experiment tracking;
+- evaluation metrics/plots;
+- combined-system comparison;
+- release coordination.
 
 ### Dev 2 — Member 2
 **Computer Vision & Anomaly Detection Engineer**
-- Implement rolling-window local standardization.
-- Build anomaly maps.
-- Apply thresholding and connected components.
-- Generate candidate "interesting points."
-- Evaluate the statistical baseline.
+- local statistical standardization;
+- anomaly maps;
+- thresholding;
+- connected components;
+- candidate generation;
+- statistical baseline evaluation.
 
 ### Dev 3 — Member 3
 **Data & Preprocessing Engineer**
-- Identify and document datasets.
-- Load imagery and annotations.
-- Build preprocessing and crop extraction.
-- Create train/validation/test splits.
-- Add data augmentation and reusable dataset loaders.
+- real dataset and annotations;
+- image loading/preprocessing;
+- candidate crop extraction;
+- dataset splits;
+- PyTorch dataset/DataLoader;
+- data-quality/leakage checks.
 
-## Phase 1
+---
 
-Detailed assignments, manual checks, and integration checkpoints live in [`docs/PHASE1_PLAN.md`](docs/PHASE1_PLAN.md).
+# Full Roadmap
 
-## Later Phases
+Start with the master roadmap:
 
-After Phase 1 is shipped to `main`, new phase work begins from the stable phase snapshot through `dev` and the individual member branches. Later phases can expand model comparisons, tuning, harder imagery, and final report/demo work without changing the branch model.
+- [Complete Roadmap](docs/ROADMAP.md)
+
+Then execute the phase documents in order:
+
+1. [Phase 1 — Contracts & Isolated Foundations](docs/PHASE1_PLAN.md)
+2. [Phase 2 — Independent Component Completion](docs/PHASE2_PLAN.md)
+3. [Phase 3 — Real Integration & Experiments](docs/PHASE3_PLAN.md)
+4. [Phase 4 — Final Evaluation, QA & Release](docs/PHASE4_PLAN.md)
+
+Supporting documents:
+
+- [Interface Contracts](docs/INTERFACE_CONTRACTS.md)
+- [Evaluation Protocol](docs/EVALUATION_PROTOCOL.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Experiment Log](docs/EXPERIMENT_LOG.md)
+- [Contribution Workflow](CONTRIBUTING.md)
+
+---
+
+## Phase Logic
+
+### Phase 1
+Each member proves their module can work **without the other members** using mocks/synthetic fixtures.
+
+### Phase 2
+Each member completes a usable component independently.
+
+### Phase 3
+The real components are connected and the actual research experiment is run.
+
+### Phase 4
+Results are finalized, reproducibility/QA is checked, documentation is completed, and the stable project is shipped.
+
+---
+
+## Scope Priority
+
+Required before optional improvements:
+
+```text
+load data
+→ generate anomaly candidates
+→ extract candidate crops
+→ train classifier
+→ evaluate
+→ compare baseline vs combined
+→ document
+→ ship
+```
+
+Optional work such as extra architectures, UI, deployment, or extensive tuning must not block the required path.

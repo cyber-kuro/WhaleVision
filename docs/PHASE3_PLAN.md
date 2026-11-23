@@ -1,0 +1,107 @@
+# 🐋 Phase 3 — Real Integration & Experiments
+
+## Goal
+
+Run the actual WhaleVision experiment using real candidate crops and compare the statistical baseline against the combined pipeline.
+
+Start Phase 3 only after Phase 2 integration gates pass on `dev`.
+
+---
+
+# Dev 1 — Deep Learning Experiments & Evaluation
+
+- [ ] Train baseline CNN on the real training split.
+- [ ] Train transfer-learning model on the same split.
+- [ ] Use validation data for model/threshold choices.
+- [ ] Save best checkpoints.
+- [ ] Evaluate classifier on held-out test data once configuration is frozen.
+- [ ] Report TP, FP, FN, TN, precision, recall, F1.
+- [ ] Generate confusion matrix.
+- [ ] Generate train/validation curves.
+- [ ] Compare baseline CNN vs transfer learning.
+- [ ] Choose the final classifier based on validation evidence.
+- [ ] Record exact hyperparameters and Git SHA.
+
+---
+
+# Dev 2 — Real Statistical Baseline
+
+- [ ] Run anomaly detection on agreed real scene(s).
+- [ ] Record kernel size, quantile/threshold, and area filter.
+- [ ] Export candidate records.
+- [ ] Match candidates to whale annotations using the agreed matching rule.
+- [ ] Report candidate recall.
+- [ ] Report total candidates and unmatched/false candidates.
+- [ ] Save candidate overlays.
+- [ ] Identify common hard negatives such as whitecaps/waves.
+- [ ] Preserve difficult candidates for combined-system analysis.
+
+---
+
+# Dev 3 — Real Candidate Dataset & Audit
+
+- [ ] Generate candidate crops from Dev 2 records.
+- [ ] Attach ground-truth labels.
+- [ ] Verify crop/source traceability.
+- [ ] Check split leakage again after candidate generation.
+- [ ] Generate final class counts.
+- [ ] Generate representative whale/non-whale crop figures.
+- [ ] Verify deterministic val/test preprocessing.
+- [ ] Document all data exclusions or unusable records.
+
+---
+
+# Phase 3 Combined Experiment
+
+Run both systems on the same held-out evaluation material.
+
+## System A — Statistical Baseline
+
+```text
+scene
+ ↓
+anomaly detector
+ ↓
+all candidate points
+```
+
+Measure:
+- annotated whales matched;
+- candidate recall;
+- candidate count;
+- false/unmatched candidate workload.
+
+## System B — Combined WhaleVision
+
+```text
+scene
+ ↓
+anomaly detector
+ ↓
+candidate crops
+ ↓
+classifier
+ ↓
+filtered whale candidates
+```
+
+Measure:
+- whales retained;
+- candidate recall after classifier;
+- false positives remaining;
+- precision;
+- F1;
+- reduction in candidate workload.
+
+## Main Research Question
+
+> Did the classifier reduce false positives while preserving high whale recall?
+
+## Phase 3 Exit Criteria
+- [ ] Baseline result exists.
+- [ ] Combined result exists.
+- [ ] Both use the same held-out material.
+- [ ] Metrics are saved.
+- [ ] Figures are saved.
+- [ ] Error cases are inspected.
+- [ ] Experiment log contains the final run IDs.

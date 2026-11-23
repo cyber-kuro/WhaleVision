@@ -1,0 +1,141 @@
+# 🐋 Phase 2 — Independent Component Completion
+
+## Goal
+
+Each developer turns their isolated scaffold into a usable component while still avoiding unnecessary cross-member dependencies.
+
+Pull the completed Phase 1 `dev` before beginning.
+
+---
+
+# Dev 1 — Training & Evaluation Pipeline
+
+Work using fake data or any temporary folder-structured crop dataset until Dev 3's real dataset is available.
+
+- [ ] Implement reusable training loop.
+- [ ] Implement validation loop.
+- [ ] Use cross-entropy loss for two-class logits.
+- [ ] Add optimizer configuration.
+- [ ] Add epoch logging.
+- [ ] Add checkpoint saving for best validation result.
+- [ ] Add deterministic random seed handling.
+- [ ] Save prediction probabilities and labels.
+- [ ] Generate confusion matrix.
+- [ ] Generate precision/recall/F1 table.
+- [ ] Plot train/validation loss.
+- [ ] Record runs in `docs/EXPERIMENT_LOG.md`.
+- [ ] Add a transfer-learning model option (recommended: a small pretrained torchvision model).
+- [ ] Verify both baseline CNN and transfer model can train on mock/small data.
+- [ ] Ensure the training code accepts a DataLoader rather than depending on Dev 3 implementation details.
+
+### Dev 1 Independent Output
+
+```text
+any compatible DataLoader
+        ↓
+train()
+        ↓
+checkpoint + history
+        ↓
+evaluate()
+        ↓
+predictions + metrics + plots
+```
+
+---
+
+# Dev 2 — Complete Candidate Generator
+
+- [ ] Make anomaly parameters configurable.
+- [ ] Support kernel size.
+- [ ] Support anomaly threshold / quantile.
+- [ ] Support minimum component area.
+- [ ] Return stable candidate IDs.
+- [ ] Export candidate CSV or DataFrame.
+- [ ] Preserve scene_id.
+- [ ] Create candidate overlay visualization.
+- [ ] Add timing information.
+- [ ] Test candidate extraction on several synthetic/test images.
+- [ ] Document all parameters required to reproduce results.
+- [ ] Add graceful handling for empty candidate sets.
+
+### Dev 2 Independent Output
+
+```text
+image array + scene_id
+        ↓
+detect_candidates()
+        ↓
+candidate DataFrame
+        ↓
+overlay image
+```
+
+---
+
+# Dev 3 — Complete Real Data Pipeline
+
+- [ ] Finalize image/annotation loaders.
+- [ ] Build candidate crop extraction from metadata rows.
+- [ ] Build positive whale crops from annotations.
+- [ ] Build non-whale crops safely.
+- [ ] Create train/validation/test split.
+- [ ] Check duplicate/overlap leakage.
+- [ ] Generate dataset summary.
+- [ ] Add augmentation for training only.
+- [ ] Keep validation/test deterministic.
+- [ ] Return batches in `[B,3,224,224]`.
+- [ ] Document pixel scaling/normalization.
+- [ ] Save split manifest so runs are reproducible.
+
+### Dev 3 Independent Output
+
+```text
+real imagery + annotations
+        ↓
+prepared crop dataset
+        ↓
+train/val/test manifests
+        ↓
+PyTorch DataLoaders
+```
+
+---
+
+# Phase 2 Integration Gate
+
+Merge all Phase 2 PRs into `dev`.
+
+Test these adapters:
+
+## Gate A — Dev 3 → Dev 1
+```text
+real DataLoader batch
+        ↓
+Dev 1 model
+        ↓
+loss + prediction
+```
+
+## Gate B — Dev 2 → Dev 3
+```text
+candidate DataFrame
+        ↓
+Dev 3 cropper
+        ↓
+candidate crop dataset
+```
+
+## Gate C — Metadata Traceability
+For one candidate, prove:
+
+```text
+scene_id → x/y → crop → label → model prediction
+```
+
+## Phase 2 Exit Criteria
+- [ ] Real batch passes through model.
+- [ ] Candidate CSV/DataFrame feeds cropper.
+- [ ] Training loop runs on real crops.
+- [ ] All unit tests pass.
+- [ ] No train/test leakage found in basic audit.
