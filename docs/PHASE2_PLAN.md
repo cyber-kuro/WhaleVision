@@ -12,20 +12,20 @@ Pull the completed Phase 1 `dev` before beginning.
 
 Work using fake data or any temporary folder-structured crop dataset until Dev 3's real dataset is available.
 
-- [ ] Implement reusable training loop.
-- [ ] Implement validation loop.
-- [ ] Use cross-entropy loss for two-class logits.
-- [ ] Add optimizer configuration.
-- [ ] Add epoch logging.
-- [ ] Add checkpoint saving for best validation result.
-- [ ] Add deterministic random seed handling.
-- [ ] Save prediction probabilities and labels.
-- [ ] Generate confusion matrix.
-- [ ] Generate precision/recall/F1 table.
-- [ ] Plot train/validation loss.
-- [ ] Record runs in `docs/EXPERIMENT_LOG.md`.
-- [ ] Add a transfer-learning model option (recommended: a small pretrained torchvision model).
-- [ ] Verify both baseline CNN and transfer model can train on mock/small data.
+- [x] Implement reusable training loop.
+- [x] Implement validation loop.
+- [x] Use cross-entropy loss for two-class logits.
+- [x] Add optimizer configuration.
+- [x] Add epoch logging.
+- [x] Add checkpoint saving for best validation result.
+- [x] Add deterministic random seed handling.
+- [x] Save prediction probabilities and labels.
+- [x] Generate confusion matrix.
+- [x] Generate precision/recall/F1 table.
+- [x] Plot train/validation loss.
+- [x] Record mock pipeline verification in `docs/EXPERIMENT_LOG.md`.
+- [x] Add a transfer-learning model option (ResNet-18).
+- [x] Verify both baseline CNN and transfer model can run complete mock experiments.
 - [ ] Ensure the training code accepts a DataLoader rather than depending on Dev 3 implementation details.
 
 ### Dev 1 Independent Output
@@ -139,3 +139,76 @@ scene_id → x/y → crop → label → model prediction
 - [ ] Training loop runs on real crops.
 - [ ] All unit tests pass.
 - [ ] No train/test leakage found in basic audit.
+
+
+## ✅ Dev 1 Training-Pipeline Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+13 passed in 2.77s
+```
+
+Verified capabilities:
+- isolated baseline CNN;
+- reusable train-one-epoch loop;
+- reusable validation loop with no gradients;
+- CrossEntropyLoss compatibility;
+- deterministic seed helper;
+- precision / recall / F1 per epoch;
+- best-checkpoint saving;
+- training-history capture;
+- tuple/list DataLoader support;
+- future Dev 3 dictionary-batch support.
+
+
+## ✅ Dev 1 Reporting + Transfer-Learning Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+17 passed in 8.46s
+```
+
+New verified capabilities:
+- ResNet-18 transfer-learning model with no-download test mode;
+- prediction collection with whale probabilities;
+- CSV prediction export;
+- confusion-matrix generation;
+- precision / recall / F1 summary;
+- train/validation loss plotting;
+- metric-history plotting;
+- integration with existing baseline CNN and training utilities.
+
+
+## ✅ Dev 1 Mock End-to-End Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+19 passed in 6.41s
+```
+
+Manual command also completed:
+
+```powershell
+python -m src.experiments.mock_experiment
+```
+
+The mock run generated:
+- best model checkpoint;
+- predictions CSV;
+- metrics JSON;
+- config JSON;
+- history JSON;
+- confusion matrix;
+- loss-history plot;
+- F1-history plot.
+
+**Important:** mock metrics are not scientific results because the inputs and labels are synthetic/random. They verify software behavior only.

@@ -105,3 +105,32 @@ Measure:
 - [ ] Figures are saved.
 - [ ] Error cases are inspected.
 - [ ] Experiment log contains the final run IDs.
+
+
+---
+
+## ✅ Dev 1 Phase 3 Preparation Status
+
+Dev 1's generic real-data-ready training/evaluation infrastructure is complete and verified before real teammate data are available.
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+21 passed in 8.40s
+```
+
+Ready components:
+- baseline CNN;
+- ResNet-18 option;
+- reusable training/validation loops;
+- best-checkpoint saving;
+- generic experiment runner accepting compatible DataLoaders;
+- prediction CSV export;
+- metrics JSON;
+- confusion matrix;
+- loss/F1 plots;
+- candidate-filtering comparison metrics.
+
+Dev 1's next Phase 3 work is blocked only by **real data/candidates**, not missing ML infrastructure.

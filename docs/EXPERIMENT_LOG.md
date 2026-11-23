@@ -22,3 +22,61 @@ For every important training run, record:
 - best validation metric;
 - checkpoint filename;
 - error-analysis notes.
+
+
+## Mock Pipeline Verification — 2026-11-23
+
+Purpose: verify Dev 1's complete training/evaluation software stack before real whale data are available.
+
+```text
+Test suite: 19 passed in 6.41s
+Manual runner: python -m src.experiments.mock_experiment
+Data: synthetic random tensors/labels
+Model: baseline CNN
+```
+
+Observed mock output included:
+
+```text
+TP = 1
+FP = 3
+FN = 0
+TN = 0
+Precision = 0.25
+Recall = 1.00
+F1 = 0.40
+```
+
+These values **must not be reported as whale-detection performance**. They are random-data smoke-test outputs only.
+
+Verified artifact types:
+- best_model.pt
+- predictions.csv
+- metrics.json
+- config.json
+- history.json
+- confusion_matrix.png
+- loss_history.png
+- f1_history.png
+
+
+## Generic Real-Data Runner Verification — 2026-11-23
+
+Purpose: verify that Dev 1's software can accept arbitrary compatible train/validation/test DataLoaders and calculate the combined-system candidate-filtering comparison.
+
+```text
+Test suite: 21 passed in 8.40s
+Data used for verification: synthetic fixtures
+Scientific whale results: none yet
+```
+
+Newly verified:
+- generic experiment runner;
+- full standard artifact bundle;
+- candidate count before/after filtering;
+- candidate reduction fraction;
+- false positives before/after filtering;
+- false-positive reduction fraction;
+- candidate-level whale recall after classifier filtering.
+
+These are software-verification results only. Final scientific metrics require real held-out whale data.
