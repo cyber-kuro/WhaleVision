@@ -19,12 +19,12 @@ Work using fake data or any temporary folder-structured crop dataset until Dev 3
 - [x] Add epoch logging.
 - [x] Add checkpoint saving for best validation result.
 - [x] Add deterministic random seed handling.
-- [ ] Save prediction probabilities and labels.
-- [ ] Generate confusion matrix.
-- [ ] Generate precision/recall/F1 table.
-- [ ] Plot train/validation loss.
+- [x] Save prediction probabilities and labels.
+- [x] Generate confusion matrix.
+- [x] Generate precision/recall/F1 table.
+- [x] Plot train/validation loss.
 - [ ] Record runs in `docs/EXPERIMENT_LOG.md`.
-- [ ] Add a transfer-learning model option (recommended: a small pretrained torchvision model).
+- [x] Add a transfer-learning model option (ResNet-18).
 - [ ] Verify both baseline CNN and transfer model can train on mock/small data.
 - [ ] Ensure the training code accepts a DataLoader rather than depending on Dev 3 implementation details.
 
@@ -162,3 +162,24 @@ Verified capabilities:
 - training-history capture;
 - tuple/list DataLoader support;
 - future Dev 3 dictionary-batch support.
+
+
+## ✅ Dev 1 Reporting + Transfer-Learning Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+17 passed in 8.46s
+```
+
+New verified capabilities:
+- ResNet-18 transfer-learning model with no-download test mode;
+- prediction collection with whale probabilities;
+- CSV prediction export;
+- confusion-matrix generation;
+- precision / recall / F1 summary;
+- train/validation loss plotting;
+- metric-history plotting;
+- integration with existing baseline CNN and training utilities.
