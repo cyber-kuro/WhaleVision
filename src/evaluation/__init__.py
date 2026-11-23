@@ -3,6 +3,7 @@
 Primary owner: Dev 1 — Project Manager + Deep Learning & Evaluation Engineer.
 """
 
+from .combined import compare_candidate_filtering
 from .inference import collect_predictions, save_predictions_csv
 from .metrics import (
     BinaryClassificationMetrics,
@@ -18,6 +19,7 @@ from .reporting import (
 )
 
 __all__ = [
+    "compare_candidate_filtering",
     "BinaryClassificationMetrics",
     "binary_classification_metrics",
     "confusion_counts",
