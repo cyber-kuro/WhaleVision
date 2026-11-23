@@ -1,187 +1,173 @@
-# M1 Interface Contracts
+# WhaleVision Interface Contracts
 
-**Purpose:** Give Dev 2 and Dev 3 a concrete starting point so their modules can connect to Dev 1's classifier and evaluation code.
+**Purpose:** Let all three developers work independently without waiting for another module to be completed.
 
-**Status:** **PROVISIONAL v0.1** — proposed by Dev 1. Dev 2 and Dev 3 must review before these contracts are marked final.
+**Status:** **FROZEN PARALLEL-BUILD CONTRACT v1 for the current sprint.**
+
+These values are not claims that they are scientifically optimal. They are engineering contracts chosen so the team can build in parallel. Change them only if an integration test demonstrates a real incompatibility.
 
 ---
 
 ## 1. Shared Label Convention
-
-For the initial binary classifier:
 
 ```text
 0 = non-whale
 1 = whale
 ```
 
-Do not silently reverse this mapping in any module.
+Do not silently reverse this mapping.
 
 ---
 
 ## 2. Model Input Contract — Dev 3 → Dev 1
 
-### Single candidate crop
-
-The initial classifier should receive:
+Single crop:
 
 ```text
 dtype: torch.float32
-shape: [C, H, W]
+shape: [3, 224, 224]
 ```
 
-### Initial proposed shape
+Batch:
 
 ```text
-C = 3
-H = 224
-W = 224
+[B, 3, 224, 224]
 ```
 
-This is a practical first interface, **not yet a scientific claim that 224×224 RGB is optimal**.
-
-### Batched shape
-
-PyTorch training batches should be:
-
-```text
-[B, C, H, W]
-```
-
-### Required sample fields
-
-The dataset loader should expose at least:
+Required dataset sample:
 
 ```python
 {
-    "image": Tensor[C, H, W],
+    "image": Tensor[3, 224, 224],
     "label": int,              # 0 non-whale, 1 whale
     "candidate_id": str,
     "scene_id": str,
 }
 ```
 
-Useful optional metadata can be returned separately or attached in a metadata dictionary.
+Dev 1 must be able to develop using fake tensors with this exact shape before real crops exist.
 
-### Normalization
-
-Normalization is **TBD** until the first model family is chosen.
-
-Rules:
-- training and validation/test preprocessing must document normalization;
-- validation/test must not use random augmentation;
-- raw satellite pixel scaling must not be hidden or changed silently.
+Normalization may be model-specific, but it must be explicit and reproducible.
 
 ---
 
-## 3. Candidate Metadata Contract — Dev 2 → Dev 3 / Dev 1
+## 3. Model Output Contract — Dev 1
 
-Each anomaly candidate should have a unique record.
-
-### Required fields
-
-| Field | Meaning |
-| --- | --- |
-| `scene_id` | Stable identifier for source scene |
-| `candidate_id` | Unique candidate identifier within project |
-| `x_px` | Candidate center x / column in source pixels |
-| `y_px` | Candidate center y / row in source pixels |
-| `anomaly_score` | Scalar anomaly score associated with candidate |
-| `component_area_px` | Connected-component area in pixels |
-
-### Required later for supervised classification
-
-| Field | Meaning |
-| --- | --- |
-| `label` | `0 = non-whale`, `1 = whale`, or temporarily unknown before annotation matching |
-| `split` | `train`, `val`, or `test` once assigned |
-| `crop_path` | Path or stable identifier for extracted candidate crop |
-
-### Optional when available
-
-| Field | Meaning |
-| --- | --- |
-| `component_area_m2` | Physical component area |
-| `latitude` | Geographic latitude |
-| `longitude` | Geographic longitude |
-| `source_annotation_id` | Matched whale annotation identifier |
-| `matching_distance` | Distance from candidate to matched whale under the frozen evaluation rule |
-
----
-
-## 4. Coordinate Convention
-
-Until Dev 3 confirms dataset details:
+Initial binary classifiers return:
 
 ```text
-x_px = image column, increasing left → right
-y_px = image row, increasing top → bottom
+logits shape: [B, 2]
+class 0 = non-whale
+class 1 = whale
 ```
 
-The origin is the upper-left pixel.
-
-Any geographic coordinate conversion must be documented with the source CRS / geotransform.
+Evaluation/inference must be able to derive:
+- predicted class;
+- whale probability;
+- candidate_id;
+- scene_id.
 
 ---
 
-## 5. Traceability Requirement
+## 4. Candidate Metadata Contract — Dev 2 → Dev 3 / Dev 1
 
-A final prediction must be traceable backward:
+Required:
+
+| Field | Meaning |
+| --- | --- |
+| `scene_id` | Stable source-scene identifier |
+| `candidate_id` | Unique candidate identifier |
+| `x_px` | Candidate center column |
+| `y_px` | Candidate center row |
+| `anomaly_score` | Candidate anomaly score |
+| `component_area_px` | Connected-component area in pixels |
+
+Added before supervised training:
+
+| Field | Meaning |
+| --- | --- |
+| `label` | 0 non-whale / 1 whale |
+| `split` | train / val / test |
+| `crop_path` | Crop path or stable crop identifier |
+
+Optional when available:
+- component_area_m2;
+- latitude;
+- longitude;
+- source_annotation_id;
+- matching_distance.
+
+---
+
+## 5. Coordinate Convention
+
+```text
+x_px = image column, left → right
+y_px = image row, top → bottom
+origin = upper-left pixel
+```
+
+Any geographic conversion must document the CRS/geotransform.
+
+---
+
+## 6. Traceability
+
+Every final prediction must map backward:
 
 ```text
 prediction
-   ↓
+ ↓
 candidate_id
-   ↓
+ ↓
 crop
-   ↓
-candidate coordinates
-   ↓
-source scene
-   ↓
-ground-truth annotation (when available)
+ ↓
+x_px / y_px
+ ↓
+scene_id
+ ↓
+ground-truth annotation when available
 ```
 
-Do not create anonymous crops such as `image123.png` without metadata connecting them to their source scene.
+Anonymous crops without source metadata are not acceptable.
 
 ---
 
-## 6. Split Rule
+## 7. Split Rule
 
-The split assignment belongs to the **underlying source data / candidate record**, not to a training script created on the fly.
+The split belongs to the source/candidate record, not a training script that randomly re-splits every run.
 
-The same whale, overlapping crop, or effectively duplicated image content must not appear in both training and validation/test sets.
-
-The final split policy will be reviewed after Dev 3 inspects the actual dataset.
+Do not place the same whale, strongly overlapping crop, or effectively duplicated image content in both train and validation/test.
 
 ---
 
-## 7. Change Control
+## 8. Independent Development Fixtures
 
-If a member needs to change:
-- crop dimensions;
-- channel count/order;
+### Dev 1
+Use fake tensors:
+
+```python
+images = torch.randn(B, 3, 224, 224)
+labels = torch.randint(0, 2, (B,))
+```
+
+### Dev 2
+Use synthetic/test RGB arrays and emit the required candidate fields.
+
+### Dev 3
+Use real data when available, but the loader/cropper must still satisfy the shape and metadata contract without requiring Dev 2 code.
+
+---
+
+## 9. Change Control
+
+Do not change these without documenting the reason in a PR:
+- 0/1 label mapping;
+- 3-channel model input;
+- 224×224 interface size;
+- model output class order;
 - coordinate convention;
-- label mapping;
-- candidate CSV fields;
-- split naming;
-- normalization;
+- required candidate fields;
+- split names.
 
-they should document the proposed change in a GitHub Issue or Pull Request before merging it into `dev`.
-
----
-
-## 8. Items Dev 2 Must Review When Joining
-
-- Are `x_px` / `y_px` sufficient for anomaly output?
-- Which anomaly score should be attached to a connected component?
-- Is component area available in pixels and/or square meters?
-- What other connected-component statistics are useful?
-
-## 9. Items Dev 3 Must Review When Joining
-
-- Is RGB available for every selected scene?
-- Is 224×224 a sensible first crop size given the imagery resolution?
-- How should annotations be matched to candidate crops?
-- What split unit prevents leakage: scene, geographic region, whale instance, or another grouping?
-- How should source pixel values be scaled before conversion to float tensors?
+If integration proves a change is necessary, update this file first and then adapt all affected modules.
