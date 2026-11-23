@@ -58,3 +58,25 @@ Verified artifact types:
 - confusion_matrix.png
 - loss_history.png
 - f1_history.png
+
+
+## Generic Real-Data Runner Verification — 2026-11-23
+
+Purpose: verify that Dev 1's software can accept arbitrary compatible train/validation/test DataLoaders and calculate the combined-system candidate-filtering comparison.
+
+```text
+Test suite: 21 passed in 8.40s
+Data used for verification: synthetic fixtures
+Scientific whale results: none yet
+```
+
+Newly verified:
+- generic experiment runner;
+- full standard artifact bundle;
+- candidate count before/after filtering;
+- candidate reduction fraction;
+- false positives before/after filtering;
+- false-positive reduction fraction;
+- candidate-level whale recall after classifier filtering.
+
+These are software-verification results only. Final scientific metrics require real held-out whale data.
