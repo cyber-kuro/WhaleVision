@@ -11,6 +11,7 @@ from .training import (
     train_one_epoch,
     validate_one_epoch,
 )
+from .transfer import build_resnet18
 
 __all__ = [
     "BaselineCNN",
@@ -20,4 +21,5 @@ __all__ = [
     "set_seed",
     "train_one_epoch",
     "validate_one_epoch",
+    "build_resnet18",
 ]
