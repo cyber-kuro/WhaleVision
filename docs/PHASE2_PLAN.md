@@ -23,9 +23,9 @@ Work using fake data or any temporary folder-structured crop dataset until Dev 3
 - [x] Generate confusion matrix.
 - [x] Generate precision/recall/F1 table.
 - [x] Plot train/validation loss.
-- [ ] Record runs in `docs/EXPERIMENT_LOG.md`.
+- [x] Record mock pipeline verification in `docs/EXPERIMENT_LOG.md`.
 - [x] Add a transfer-learning model option (ResNet-18).
-- [ ] Verify both baseline CNN and transfer model can train on mock/small data.
+- [x] Verify both baseline CNN and transfer model can run complete mock experiments.
 - [ ] Ensure the training code accepts a DataLoader rather than depending on Dev 3 implementation details.
 
 ### Dev 1 Independent Output
@@ -183,3 +183,32 @@ New verified capabilities:
 - train/validation loss plotting;
 - metric-history plotting;
 - integration with existing baseline CNN and training utilities.
+
+
+## ✅ Dev 1 Mock End-to-End Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+19 passed in 6.41s
+```
+
+Manual command also completed:
+
+```powershell
+python -m src.experiments.mock_experiment
+```
+
+The mock run generated:
+- best model checkpoint;
+- predictions CSV;
+- metrics JSON;
+- config JSON;
+- history JSON;
+- confusion matrix;
+- loss-history plot;
+- F1-history plot.
+
+**Important:** mock metrics are not scientific results because the inputs and labels are synthetic/random. They verify software behavior only.
