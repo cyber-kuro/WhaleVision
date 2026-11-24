@@ -80,3 +80,23 @@ Newly verified:
 - candidate-level whale recall after classifier filtering.
 
 These are software-verification results only. Final scientific metrics require real held-out whale data.
+
+
+## Threshold Evaluation Verification — 2026-11-23
+
+Purpose: verify validation-only threshold selection before real whale data arrive.
+
+```text
+Test suite: 25 passed in 6.23s
+Scientific whale results: none yet
+```
+
+Verified software behavior:
+- probability threshold application;
+- hand-calculated threshold sweep;
+- minimum-recall threshold selection;
+- precision/recall/F1 threshold curves;
+- precision-recall curve;
+- frozen threshold support in the experiment runner.
+
+These remain software-verification results until real validation/test data are available.
