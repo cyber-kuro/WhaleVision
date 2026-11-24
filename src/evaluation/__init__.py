@@ -30,4 +30,17 @@ __all__ = [
     "plot_confusion_matrix",
     "plot_metric_history",
     "plot_training_history",
+    "apply_threshold",
+    "plot_precision_recall_curve",
+    "plot_threshold_metrics",
+    "select_threshold_for_min_recall",
+    "sweep_thresholds",
 ]
+
+from .thresholding import (
+    apply_threshold,
+    plot_precision_recall_curve,
+    plot_threshold_metrics,
+    select_threshold_for_min_recall,
+    sweep_thresholds,
+)
