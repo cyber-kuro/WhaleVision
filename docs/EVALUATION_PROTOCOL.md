@@ -175,3 +175,25 @@ The following items are intentionally not frozen in M1:
 - final decision threshold.
 
 Those depend on Dev 2 / Dev 3 outputs and should not be guessed before the data are inspected.
+
+
+## 10. Validation-Only Decision Threshold Selection
+
+The classifier produces a whale probability for each candidate. The final whale/non-whale decision does not have to use an automatic 0.50 cutoff.
+
+The team should:
+
+1. collect predictions on the validation split;
+2. sweep multiple whale-probability thresholds;
+3. calculate precision, recall, and F1 at each threshold;
+4. select a threshold according to the predefined validation policy;
+5. freeze the selected threshold;
+6. evaluate the held-out test split with that frozen threshold.
+
+Initial policy:
+
+> Among thresholds satisfying the required minimum validation recall, choose the threshold with the highest precision. Break ties using higher F1 and then the higher threshold.
+
+The minimum recall target must be stated in the experiment record. If no tested threshold satisfies it, report that result rather than tuning on the test set.
+
+The final test set must never be used to select the decision threshold.
