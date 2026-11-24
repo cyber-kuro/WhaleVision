@@ -134,3 +134,25 @@ Ready components:
 - candidate-filtering comparison metrics.
 
 Dev 1's next Phase 3 work is blocked only by **real data/candidates**, not missing ML infrastructure.
+
+
+## ✅ Dev 1 Threshold-Selection Verification
+
+Verified locally on 2026-11-23:
+
+```text
+Python 3.11.9
+pytest 9.0.1
+25 passed in 6.23s
+```
+
+Verified:
+- configurable whale-probability threshold;
+- threshold sweep;
+- precision / recall / F1 per threshold;
+- recall-protected threshold selection;
+- precision-recall plot;
+- metric-vs-threshold plot;
+- experiment runner applies a frozen threshold.
+
+Scientific rule: select the threshold on validation data only, then freeze it before final test evaluation.
