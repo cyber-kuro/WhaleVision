@@ -49,8 +49,11 @@ def collect_predictions(
     model: nn.Module,
     data_loader: Iterable[Any],
     device: torch.device | str = "cpu",
+    whale_threshold: float = 0.50,
 ) -> list[dict[str, object]]:
-    """Collect labels, predicted classes, and whale probabilities."""
+    """Collect labels, thresholded predicted classes, and whale probabilities."""
+    if not 0.0 <= whale_threshold <= 1.0:
+        raise ValueError("whale_threshold must be between 0 and 1.")
     model.eval()
     model.to(device)
 
@@ -63,8 +66,8 @@ def collect_predictions(
 
         logits = model(images)
         probabilities = torch.softmax(logits, dim=1)
-        predictions = torch.argmax(probabilities, dim=1)
         whale_probabilities = probabilities[:, 1]
+        predictions = (whale_probabilities >= whale_threshold).to(dtype=torch.long)
 
         for index in range(labels.shape[0]):
             rows.append(
