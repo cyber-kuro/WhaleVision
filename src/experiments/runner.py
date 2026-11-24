@@ -54,11 +54,15 @@ def run_experiment(
     seed: int = 42,
     pretrained: bool = False,
     device: torch.device | str = "cpu",
+    decision_threshold: float = 0.50,
     extra_config: dict[str, object] | None = None,
 ) -> dict[str, object]:
     """Train, evaluate, and save a standard WhaleVision artifact bundle."""
     if epochs < 1:
         raise ValueError("epochs must be at least 1.")
+
+    if not 0.0 <= decision_threshold <= 1.0:
+        raise ValueError("decision_threshold must be between 0 and 1.")
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -89,6 +93,7 @@ def run_experiment(
         model=model,
         data_loader=test_loader,
         device=device,
+        whale_threshold=decision_threshold,
     )
 
     y_true = [int(row["label"]) for row in prediction_rows]
@@ -107,6 +112,7 @@ def run_experiment(
         "seed": seed,
         "pretrained": pretrained,
         "device": str(device),
+        "decision_threshold": decision_threshold,
     }
 
     if extra_config:
