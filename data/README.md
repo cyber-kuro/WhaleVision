@@ -90,7 +90,8 @@ Four images with empty label files are excluded; they are listed in `summary.jso
   High scores here do not show that the classifier removes anomaly-detector false positives.
   That needs Dev 2 candidates, labeled with `label_candidates()`.
 - Some labels may be incomplete. `whale0064.tif` shows unlabeled whale-like foam at its right
-  edge, so a few non-whale crops could contain a whale.
+  edge. Its own non-whale crops do not include that foam, but crops from other images were not
+  all checked.
 - Tiles are 128×128, so this data cannot test Dev 2's detector on a full scene.
 - The sample is small: one test whale is about 2 points of recall.
 

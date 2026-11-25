@@ -143,5 +143,8 @@ Do not over-read these numbers:
 - The images are likely original satellite crops, not confirmed by the authors.
 - Scene IDs are inferred. The paper reports 13 scenes and we infer 63 groups, so some scenes
   are in more than one split.
-- Labels may be incomplete: one test false positive is `whale0064`, which shows unlabeled
-  whale-like foam.
+- The three test false positives (`whale0021_b0`, `whale0064_b0`, `whale0073_b0`) are plain,
+  sometimes patchy, water. Both missed whales (`whale0100_w0`, `whale0153_w0`) are visible and
+  scored just under the threshold (0.48 and 0.45).
+- Correction: an earlier version of this entry suggested `whale0064_b0` might be an unlabeled
+  whale. The foam in that image lies outside the crop.
