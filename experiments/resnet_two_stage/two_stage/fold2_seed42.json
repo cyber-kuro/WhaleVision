@@ -1,0 +1,467 @@
+{
+  "fold": 2,
+  "seed": 42,
+  "head_only": {
+    "threshold": 0.7,
+    "best_epoch": 5,
+    "history": [
+      {
+        "epoch": 1,
+        "train": {
+          "loss": 0.33716143204553706,
+          "precision": 0.8594470046082949,
+          "recall": 0.9764397905759162,
+          "f1": 0.9142156862745097
+        },
+        "val": {
+          "loss": 0.2345534182932912,
+          "precision": 0.9278350515463918,
+          "recall": 1.0,
+          "f1": 0.9625668449197862
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "loss": 0.18636276915266708,
+          "precision": 0.9451371571072319,
+          "recall": 0.9921465968586387,
+          "f1": 0.9680715197956578
+        },
+        "val": {
+          "loss": 0.20555812059616557,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "loss": 0.15465947260727753,
+          "precision": 0.9569620253164557,
+          "recall": 0.9895287958115183,
+          "f1": 0.9729729729729729
+        },
+        "val": {
+          "loss": 0.1714367994240352,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "loss": 0.13621445483452566,
+          "precision": 0.9643765903307888,
+          "recall": 0.9921465968586387,
+          "f1": 0.9780645161290323
+        },
+        "val": {
+          "loss": 0.16224189391549754,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "loss": 0.1313773134874331,
+          "precision": 0.959493670886076,
+          "recall": 0.9921465968586387,
+          "f1": 0.9755469755469756
+        },
+        "val": {
+          "loss": 0.15048689471215618,
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973
+        }
+      }
+    ],
+    "test_scores": {
+      "obj_test_data_whale0011_c00000": 0.9936264753341675,
+      "obj_test_data_whale0012_c00000": 0.9494655728340149,
+      "obj_test_data_whale0012_c00001": 0.9958834052085876,
+      "obj_train_data_real_whale0006_c00000": 0.9933517575263977,
+      "obj_train_data_real_whale0048_c00000": 0.9781533479690552,
+      "obj_train_data_real_whale0066_c00000": 0.9999241828918457,
+      "obj_train_data_real_whale0066_c00001": 0.9927821159362793,
+      "obj_train_data_real_whale0067_c00000": 0.9884746670722961,
+      "obj_train_data_real_whale0067_c00001": 0.9829034209251404,
+      "obj_train_data_real_whale0070_c00000": 0.9949166774749756,
+      "obj_train_data_real_whale0070_c00001": 0.9957789182662964,
+      "obj_train_data_real_whale0070_c00002": 0.9930116534233093,
+      "obj_train_data_real_whale0070_c00003": 0.9972111582756042,
+      "obj_train_data_real_whale0070_c00004": 0.7596205472946167,
+      "obj_train_data_real_whale0070_c00005": 0.9499396085739136,
+      "obj_train_data_real_whale0072_c00000": 0.9776008129119873,
+      "obj_train_data_real_whale0072_c00001": 0.9895588159561157,
+      "obj_train_data_real_whale0079_c00000": 0.9948674440383911,
+      "obj_train_data_real_whale0081_c00000": 0.9817060828208923,
+      "obj_train_data_real_whale0081_c00001": 0.977462887763977,
+      "obj_train_data_real_whale0086_c00000": 0.07597800344228745,
+      "obj_train_data_real_whale0086_c00001": 0.0324847549200058,
+      "obj_train_data_real_whale0088_c00000": 0.9367737770080566,
+      "obj_train_data_real_whale0092_c00000": 0.9444855451583862,
+      "obj_train_data_real_whale0092_c00001": 0.9821884036064148,
+      "obj_train_data_real_whale0092_c00002": 0.9810584783554077,
+      "obj_train_data_real_whale0092_c00003": 0.986240804195404,
+      "obj_train_data_real_whale0093_c00000": 0.9951131939888,
+      "obj_train_data_real_whale0094_c00000": 0.9854460954666138,
+      "obj_train_data_real_whale0094_c00001": 0.9913978576660156,
+      "obj_train_data_real_whale0094_c00002": 0.9927067160606384,
+      "obj_train_data_real_whale0095_c00000": 0.9991752505302429,
+      "obj_train_data_real_whale0095_c00001": 0.9989148378372192,
+      "obj_train_data_real_whale0095_c00002": 0.9969268441200256,
+      "obj_train_data_real_whale0096_c00000": 0.9575728178024292,
+      "obj_train_data_real_whale0096_c00001": 0.9768154621124268,
+      "obj_train_data_real_whale0097_c00000": 0.9457046985626221,
+      "obj_train_data_real_whale0097_c00001": 0.9609835743904114,
+      "obj_train_data_real_whale0098_c00000": 0.7732793688774109,
+      "obj_train_data_real_whale0098_c00001": 0.9890927076339722,
+      "obj_train_data_real_whale0098_c00002": 0.9943422079086304,
+      "obj_train_data_real_whale0099_c00000": 0.9845238327980042,
+      "obj_train_data_real_whale0099_c00001": 0.9859650135040283,
+      "obj_train_data_real_whale0099_c00002": 0.9712342023849487,
+      "obj_train_data_real_whale0101_c00000": 0.6899487972259521,
+      "obj_train_data_real_whale0101_c00001": 0.9897114038467407,
+      "obj_train_data_real_whale0102_c00000": 0.9884003400802612,
+      "obj_train_data_real_whale0102_c00001": 0.9866812229156494,
+      "obj_train_data_real_whale0103_c00000": 0.21673940122127533,
+      "obj_train_data_real_whale0103_c00001": 0.2240554690361023,
+      "obj_train_data_real_whale0103_c00002": 0.9643922448158264,
+      "obj_train_data_real_whale0104_c00000": 0.34264761209487915,
+      "obj_train_data_real_whale0104_c00001": 0.9890670776367188,
+      "obj_train_data_real_whale0104_c00002": 0.9980803728103638,
+      "obj_train_data_real_whale0104_c00003": 0.9848160743713379,
+      "obj_train_data_real_whale0104_c00004": 0.9705591797828674,
+      "obj_train_data_real_whale0104_c00005": 0.9878818988800049,
+      "obj_train_data_real_whale0105_c00000": 0.9974825978279114,
+      "obj_train_data_real_whale0106_c00000": 0.9149100184440613,
+      "obj_train_data_real_whale0106_c00001": 0.9528488516807556,
+      "obj_train_data_real_whale0106_c00002": 0.9896145462989807,
+      "obj_train_data_real_whale0106_c00003": 0.9659358263015747,
+      "obj_train_data_real_whale0107_c00000": 0.9979034662246704,
+      "obj_train_data_real_whale0108_c00000": 0.975357174873352,
+      "obj_train_data_real_whale0108_c00001": 0.9560551047325134,
+      "obj_train_data_real_whale0108_c00002": 0.9877954721450806,
+      "obj_train_data_real_whale0109_c00000": 0.9913467764854431,
+      "obj_train_data_real_whale0110_c00000": 0.9221430420875549,
+      "obj_train_data_real_whale0110_c00001": 0.9985937476158142,
+      "obj_train_data_real_whale0111_c00000": 0.7839583158493042,
+      "obj_train_data_real_whale0111_c00001": 0.8245455622673035,
+      "obj_train_data_real_whale0111_c00002": 0.9038639664649963,
+      "obj_train_data_real_whale0112_c00000": 0.9971629977226257,
+      "obj_train_data_real_whale0114_c00000": 0.995707631111145,
+      "obj_train_data_real_whale0140_c00000": 0.9603707194328308,
+      "obj_train_data_real_whale0140_c00001": 0.9418765902519226,
+      "obj_train_data_real_whale0140_c00002": 0.9802777171134949,
+      "obj_train_data_real_whale0141_c00000": 0.4694858193397522,
+      "obj_train_data_real_whale0141_c00001": 0.9803789854049683,
+      "obj_train_data_real_whale0141_c00002": 0.9662444591522217,
+      "obj_train_data_real_whale0141_c00003": 0.9868116974830627,
+      "obj_train_data_real_whale0152_c00000": 0.9990523457527161,
+      "obj_train_data_real_whale0152_c00001": 0.9990360736846924,
+      "obj_train_data_real_whale0152_c00002": 0.05554664880037308,
+      "obj_train_data_real_whale0155_c00000": 0.9900243282318115,
+      "obj_train_data_real_whale0155_c00001": 0.996379554271698,
+      "obj_train_data_real_whale0156_c00000": 0.9957385063171387,
+      "obj_train_data_real_whale0158_c00000": 0.9920557141304016,
+      "obj_train_data_real_whale0162_c00000": 0.5503059029579163,
+      "obj_train_data_real_whale0162_c00001": 0.9958890080451965,
+      "obj_train_data_real_whale0162_c00002": 0.9800822138786316,
+      "obj_val_data_whale0027_c00000": 0.8819848299026489,
+      "obj_val_data_whale0027_c00001": 0.9057077169418335,
+      "obj_val_data_whale0027_c00002": 0.8174957036972046,
+      "obj_val_data_whale0027_c00003": 0.5381277203559875,
+      "obj_val_data_whale0027_c00004": 0.7135651111602783,
+      "obj_val_data_whale0027_c00005": 0.7099388241767883,
+      "obj_val_data_whale0028_c00000": 0.9542937874794006,
+      "obj_val_data_whale0028_c00001": 0.9794926047325134,
+      "obj_val_data_whale0028_c00002": 0.9543070197105408,
+      "obj_val_data_whale0030_c00000": 0.08509540557861328,
+      "obj_val_data_whale0030_c00001": 0.1318640410900116,
+      "obj_val_data_whale0030_c00002": 0.24728816747665405,
+      "obj_val_data_whale0030_c00003": 0.9856735467910767,
+      "obj_val_data_whale0044_c00000": 0.9974034428596497,
+      "obj_val_data_whale0044_c00001": 0.9973441958427429,
+      "obj_val_data_whale0045_c00000": 0.9850513935089111
+    },
+    "whales": 48,
+    "whales_found": 47,
+    "false_alarms": 4,
+    "kept": 94
+  },
+  "fine_tuned": {
+    "threshold": 0.95,
+    "best_epoch": 5,
+    "history": [
+      {
+        "epoch": 1,
+        "train": {
+          "loss": 0.17423892032506094,
+          "precision": 0.9578947368421052,
+          "recall": 0.9528795811518325,
+          "f1": 0.9553805774278215
+        },
+        "val": {
+          "loss": 0.1779973552994696,
+          "precision": 0.9883720930232558,
+          "recall": 0.9444444444444444,
+          "f1": 0.9659090909090908
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "loss": 0.1180558310494431,
+          "precision": 0.9712793733681462,
+          "recall": 0.9738219895287958,
+          "f1": 0.9725490196078431
+        },
+        "val": {
+          "loss": 0.10439309815172942,
+          "precision": 0.9574468085106383,
+          "recall": 1.0,
+          "f1": 0.9782608695652174
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "loss": 0.0680402079471261,
+          "precision": 0.9743589743589743,
+          "recall": 0.9947643979057592,
+          "f1": 0.9844559585492229
+        },
+        "val": {
+          "loss": 0.14859281701026295,
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "loss": 0.04773873429135042,
+          "precision": 0.9895287958115183,
+          "recall": 0.9895287958115183,
+          "f1": 0.9895287958115183
+        },
+        "val": {
+          "loss": 0.09333475871600819,
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "loss": 0.053318907998382695,
+          "precision": 0.9844559585492227,
+          "recall": 0.9947643979057592,
+          "f1": 0.9895833333333334
+        },
+        "val": {
+          "loss": 0.036881714513583574,
+          "precision": 0.989010989010989,
+          "recall": 1.0,
+          "f1": 0.994475138121547
+        }
+      },
+      {
+        "epoch": 6,
+        "train": {
+          "loss": 0.038585842373101295,
+          "precision": 0.9844559585492227,
+          "recall": 0.9947643979057592,
+          "f1": 0.9895833333333334
+        },
+        "val": {
+          "loss": 0.04345500192661979,
+          "precision": 0.989010989010989,
+          "recall": 1.0,
+          "f1": 0.994475138121547
+        }
+      },
+      {
+        "epoch": 7,
+        "train": {
+          "loss": 0.02665627901198506,
+          "precision": 0.9895833333333334,
+          "recall": 0.9947643979057592,
+          "f1": 0.9921671018276764
+        },
+        "val": {
+          "loss": 0.03033331034488843,
+          "precision": 1.0,
+          "recall": 0.9888888888888889,
+          "f1": 0.9944134078212291
+        }
+      },
+      {
+        "epoch": 8,
+        "train": {
+          "loss": 0.0283734608037284,
+          "precision": 0.9921875,
+          "recall": 0.9973821989528796,
+          "f1": 0.9947780678851176
+        },
+        "val": {
+          "loss": 0.06632344137606382,
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989
+        }
+      },
+      {
+        "epoch": 9,
+        "train": {
+          "loss": 0.018267482781280903,
+          "precision": 0.9921671018276762,
+          "recall": 0.9947643979057592,
+          "f1": 0.9934640522875817
+        },
+        "val": {
+          "loss": 0.030702186836736343,
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989
+        }
+      },
+      {
+        "epoch": 10,
+        "train": {
+          "loss": 0.024515165484862756,
+          "precision": 0.9947780678851175,
+          "recall": 0.9973821989528796,
+          "f1": 0.996078431372549
+        },
+        "val": {
+          "loss": 0.11250510922043908,
+          "precision": 0.9782608695652174,
+          "recall": 1.0,
+          "f1": 0.989010989010989
+        }
+      }
+    ],
+    "test_scores": {
+      "obj_test_data_whale0011_c00000": 0.9999005794525146,
+      "obj_test_data_whale0012_c00000": 0.9999439716339111,
+      "obj_test_data_whale0012_c00001": 0.9998583793640137,
+      "obj_train_data_real_whale0006_c00000": 0.999957799911499,
+      "obj_train_data_real_whale0048_c00000": 0.9996028542518616,
+      "obj_train_data_real_whale0066_c00000": 0.999589741230011,
+      "obj_train_data_real_whale0066_c00001": 0.9975225329399109,
+      "obj_train_data_real_whale0067_c00000": 0.9999775886535645,
+      "obj_train_data_real_whale0067_c00001": 0.9996700286865234,
+      "obj_train_data_real_whale0070_c00000": 0.9997387528419495,
+      "obj_train_data_real_whale0070_c00001": 0.9990255832672119,
+      "obj_train_data_real_whale0070_c00002": 0.9584581851959229,
+      "obj_train_data_real_whale0070_c00003": 0.9705144762992859,
+      "obj_train_data_real_whale0070_c00004": 0.9131385087966919,
+      "obj_train_data_real_whale0070_c00005": 0.7872143387794495,
+      "obj_train_data_real_whale0072_c00000": 0.9975366592407227,
+      "obj_train_data_real_whale0072_c00001": 0.9962953925132751,
+      "obj_train_data_real_whale0079_c00000": 0.9973590970039368,
+      "obj_train_data_real_whale0081_c00000": 0.9590522050857544,
+      "obj_train_data_real_whale0081_c00001": 0.9749996066093445,
+      "obj_train_data_real_whale0086_c00000": 0.014959235675632954,
+      "obj_train_data_real_whale0086_c00001": 0.004645160865038633,
+      "obj_train_data_real_whale0088_c00000": 0.9770994782447815,
+      "obj_train_data_real_whale0092_c00000": 0.9996674060821533,
+      "obj_train_data_real_whale0092_c00001": 0.9999796152114868,
+      "obj_train_data_real_whale0092_c00002": 0.9999802112579346,
+      "obj_train_data_real_whale0092_c00003": 0.999866247177124,
+      "obj_train_data_real_whale0093_c00000": 0.9999994039535522,
+      "obj_train_data_real_whale0094_c00000": 0.9999723434448242,
+      "obj_train_data_real_whale0094_c00001": 0.9999960660934448,
+      "obj_train_data_real_whale0094_c00002": 0.9999872446060181,
+      "obj_train_data_real_whale0095_c00000": 0.9999371767044067,
+      "obj_train_data_real_whale0095_c00001": 0.9996684789657593,
+      "obj_train_data_real_whale0095_c00002": 0.9998451471328735,
+      "obj_train_data_real_whale0096_c00000": 0.9979403614997864,
+      "obj_train_data_real_whale0096_c00001": 0.9955828785896301,
+      "obj_train_data_real_whale0097_c00000": 0.9999394416809082,
+      "obj_train_data_real_whale0097_c00001": 0.9993818998336792,
+      "obj_train_data_real_whale0098_c00000": 0.0339796282351017,
+      "obj_train_data_real_whale0098_c00001": 0.9886830449104309,
+      "obj_train_data_real_whale0098_c00002": 0.9999696016311646,
+      "obj_train_data_real_whale0099_c00000": 0.9994695782661438,
+      "obj_train_data_real_whale0099_c00001": 0.9994416832923889,
+      "obj_train_data_real_whale0099_c00002": 0.9981605410575867,
+      "obj_train_data_real_whale0101_c00000": 0.9709345102310181,
+      "obj_train_data_real_whale0101_c00001": 0.9492697715759277,
+      "obj_train_data_real_whale0102_c00000": 0.9999148845672607,
+      "obj_train_data_real_whale0102_c00001": 0.9998428821563721,
+      "obj_train_data_real_whale0103_c00000": 8.844600074553455e-07,
+      "obj_train_data_real_whale0103_c00001": 0.00013685118756256998,
+      "obj_train_data_real_whale0103_c00002": 0.9848435521125793,
+      "obj_train_data_real_whale0104_c00000": 0.40484458208084106,
+      "obj_train_data_real_whale0104_c00001": 0.9995383024215698,
+      "obj_train_data_real_whale0104_c00002": 0.9995449185371399,
+      "obj_train_data_real_whale0104_c00003": 0.9999221563339233,
+      "obj_train_data_real_whale0104_c00004": 0.9998652935028076,
+      "obj_train_data_real_whale0104_c00005": 0.9986432194709778,
+      "obj_train_data_real_whale0105_c00000": 0.9999990463256836,
+      "obj_train_data_real_whale0106_c00000": 0.9978762865066528,
+      "obj_train_data_real_whale0106_c00001": 0.9993889331817627,
+      "obj_train_data_real_whale0106_c00002": 0.9912576675415039,
+      "obj_train_data_real_whale0106_c00003": 0.9855530858039856,
+      "obj_train_data_real_whale0107_c00000": 0.9999616146087646,
+      "obj_train_data_real_whale0108_c00000": 0.9999971389770508,
+      "obj_train_data_real_whale0108_c00001": 0.9999644756317139,
+      "obj_train_data_real_whale0108_c00002": 0.9999862909317017,
+      "obj_train_data_real_whale0109_c00000": 0.9999328851699829,
+      "obj_train_data_real_whale0110_c00000": 0.9996985197067261,
+      "obj_train_data_real_whale0110_c00001": 0.9994682669639587,
+      "obj_train_data_real_whale0111_c00000": 0.9995879530906677,
+      "obj_train_data_real_whale0111_c00001": 0.9894126057624817,
+      "obj_train_data_real_whale0111_c00002": 0.8820383548736572,
+      "obj_train_data_real_whale0112_c00000": 0.9990944862365723,
+      "obj_train_data_real_whale0114_c00000": 0.999727189540863,
+      "obj_train_data_real_whale0140_c00000": 0.999862790107727,
+      "obj_train_data_real_whale0140_c00001": 0.9998257756233215,
+      "obj_train_data_real_whale0140_c00002": 0.9997082352638245,
+      "obj_train_data_real_whale0141_c00000": 1.1215111953788437e-05,
+      "obj_train_data_real_whale0141_c00001": 0.99887615442276,
+      "obj_train_data_real_whale0141_c00002": 0.9987987279891968,
+      "obj_train_data_real_whale0141_c00003": 0.9991623163223267,
+      "obj_train_data_real_whale0152_c00000": 0.9999914169311523,
+      "obj_train_data_real_whale0152_c00001": 0.9999911785125732,
+      "obj_train_data_real_whale0152_c00002": 4.9311445764033124e-05,
+      "obj_train_data_real_whale0155_c00000": 0.9999686479568481,
+      "obj_train_data_real_whale0155_c00001": 0.9999102354049683,
+      "obj_train_data_real_whale0156_c00000": 0.9984208345413208,
+      "obj_train_data_real_whale0158_c00000": 0.9998772144317627,
+      "obj_train_data_real_whale0162_c00000": 0.13313862681388855,
+      "obj_train_data_real_whale0162_c00001": 0.9999443292617798,
+      "obj_train_data_real_whale0162_c00002": 0.9999692440032959,
+      "obj_val_data_whale0027_c00000": 0.9962577819824219,
+      "obj_val_data_whale0027_c00001": 0.9976584911346436,
+      "obj_val_data_whale0027_c00002": 0.9975281357765198,
+      "obj_val_data_whale0027_c00003": 0.5747941732406616,
+      "obj_val_data_whale0027_c00004": 0.993571400642395,
+      "obj_val_data_whale0027_c00005": 0.8501251935958862,
+      "obj_val_data_whale0028_c00000": 0.9999321699142456,
+      "obj_val_data_whale0028_c00001": 0.9999706745147705,
+      "obj_val_data_whale0028_c00002": 0.9998363256454468,
+      "obj_val_data_whale0030_c00000": 4.221491326461546e-05,
+      "obj_val_data_whale0030_c00001": 0.00019658167730085552,
+      "obj_val_data_whale0030_c00002": 0.0017209050711244345,
+      "obj_val_data_whale0030_c00003": 0.9146201610565186,
+      "obj_val_data_whale0044_c00000": 0.9997286200523376,
+      "obj_val_data_whale0044_c00001": 0.9999136924743652,
+      "obj_val_data_whale0045_c00000": 0.9996296167373657
+    },
+    "whales": 48,
+    "whales_found": 45,
+    "false_alarms": 3,
+    "kept": 88
+  }
+}
