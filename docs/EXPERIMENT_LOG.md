@@ -60,6 +60,32 @@ Verified artifact types:
 - f1_history.png
 
 
+## Dev 2 Toy Demo: Calm vs Whitecaps — 2026-11-24
+
+Purpose: show detector behavior on drawn scenes. **Illustration, not a benchmark.**
+
+| Setting | Value |
+| --- | --- |
+| Commit | `2bc803d` |
+| Command | `python -m src.anomaly_detection.toy_demo` |
+| Data | 900×900 drawn scenes, 6 whales each, seeds 7, 1, 2, 3, 4 |
+| Detector | kernel 51, quantile 0.999, minimum area 6 px, epsilon 1e-8 |
+| Match rule | whale counts as found if any candidate is within 40 px |
+| Tests | 53 passed |
+
+| Condition | Whales found | Unmatched candidates per scene |
+| --- | ---: | ---: |
+| Calm | 20 of 30 | 25.2 |
+| 70 whitecaps | 6 of 30 | 57.2 |
+
+Notes:
+- The 40 px rule is lenient: a whitecap beside a whale can count as a find.
+- The first scene design drew objects at 0.3 m/px (about 48 px whales in a 51 px window) and
+  found 0 of 6 calm whales at this quantile. Objects were redrawn at 0.5 m/px; the quantile
+  was not changed. The other quantiles tried were not used.
+- A quantile cutoff is relative to each scene, so whitecaps use up the kept pixels.
+
+
 ## Generic Real-Data Runner Verification — 2026-11-23
 
 Purpose: verify that Dev 1's software can accept arbitrary compatible train/validation/test DataLoaders and calculate the combined-system candidate-filtering comparison.
