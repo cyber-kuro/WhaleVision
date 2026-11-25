@@ -29,15 +29,15 @@ def as_rows(candidates: Any) -> list[dict[str, Any]]:
 def validate_candidates(candidates: Any) -> list[dict[str, Any]]:
     """Check Dev 2 records against the frozen contract and return them as rows."""
     rows = as_rows(candidates)
-    seen: set[tuple[str, str]] = set()
+    seen: set[str] = set()
     for index, row in enumerate(rows):
         missing = [field for field in REQUIRED_FIELDS if field not in row]
         if missing:
             raise ValueError(f"Candidate {index} is missing fields: {missing}")
-        key = (str(row["scene_id"]), str(row["candidate_id"]))
-        if key in seen:
-            raise ValueError(f"Duplicate candidate {key}.")
-        seen.add(key)
+        candidate_id = str(row["candidate_id"])
+        if candidate_id in seen:
+            raise ValueError(f"Duplicate candidate_id {candidate_id!r}.")
+        seen.add(candidate_id)
     return rows
 
 

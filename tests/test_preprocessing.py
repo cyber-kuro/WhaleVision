@@ -137,6 +137,11 @@ def test_candidate_validation():
         validate_candidates([candidate(), candidate()])
 
 
+def test_candidate_ids_must_be_unique_across_scenes():
+    with pytest.raises(ValueError, match="Duplicate"):
+        validate_candidates([candidate(), candidate(scene_id="s2")])
+
+
 def test_candidates_are_labeled_by_distance():
     rows = [candidate(), candidate(candidate_id="c2", x_px=90.0)]
     labeled = label_candidates(rows, {"s1": [Box(13, 24, 8, 8)]}, max_distance_px=5)
