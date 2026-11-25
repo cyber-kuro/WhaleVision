@@ -126,3 +126,51 @@ Verified software behavior:
 - frozen threshold support in the experiment runner.
 
 These remain software-verification results until real validation/test data are available.
+
+
+## Gate A: Dev 3 Crops Through the Dev 1 Runner — 2026-11-24
+
+Purpose: verify the Dev 3 → Dev 1 integration and get a first baseline CNN result.
+
+| Setting | Value |
+| --- | --- |
+| Commit | `cb42200` |
+| Data | Zenodo 18776518, right whale `real`/val/test images (see `data/README.md`) |
+| Split | `build_dataset` seed 42: train 145/168, val 49/54, test 48/64 (whale/non-whale) |
+| Input | 64×64 crop resized to 224×224 |
+| Pixel scaling | subtract per-channel crop median, divide by 0.015 |
+| Model | `baseline_cnn`, no pretrained weights |
+| Optimizer / loss | Adam, learning rate 0.001, batch size 16 / cross-entropy |
+| Epochs / seed | 10 / 42, best checkpoint by the runner's validation metric |
+| Augmentation | training only: flips, quarter turns, ±10% brightness |
+| Threshold | 0.50 (not tuned) |
+| Tests | 60 passed |
+
+Held-out test results (48 whales, 64 non-whales):
+
+| Method | TP | FP | FN | TN | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| One-number contrast rule, cutoff from train | 48 | 26 | 0 | 38 | 0.649 | 1.000 | 0.787 |
+| CNN, raw [0, 1] pixels, torch 2.11.0 | 0 | 0 | 48 | 64 | 0.000 | 0.000 | 0.000 |
+| CNN, scaled pixels, torch 2.11.0 | 46 | 3 | 2 | 61 | 0.939 | 0.958 | 0.948 |
+
+History:
+- The first raw-pixel run (before commit, torch 2.15.0) gave TP 3, FP 0, FN 45, TN 64.
+- Three pixel scalings were then compared on **validation data only**, seeds 0–2. Best
+  validation F1 per seed: raw 0.51/0.30/0.15; train mean/std 0.67/0.70/0.63;
+  crop median 0.98/0.98/0.96. That comparison script was not committed.
+- The scaled CNN was first tested under torch 2.15.0 and gave the same TP/FP/FN/TN.
+- The test set was therefore viewed for two configurations. Nothing was changed after the
+  scaled result.
+
+Do not over-read these numbers:
+- Negatives are mostly plain water, so this is **not** evidence that the classifier removes
+  anomaly-detector false positives. That needs Dev 2 candidates.
+- The images are likely original satellite crops, not confirmed by the authors.
+- Scene IDs are inferred. The paper reports 13 scenes and we infer 63 groups, so some scenes
+  are in more than one split.
+- The three test false positives (`whale0021_b0`, `whale0064_b0`, `whale0073_b0`) are plain,
+  sometimes patchy, water. Both missed whales (`whale0100_w0`, `whale0153_w0`) are visible and
+  scored just under the threshold (0.48 and 0.45).
+- Correction: an earlier version of this entry suggested `whale0064_b0` might be an unlabeled
+  whale. The foam in that image lies outside the crop.
