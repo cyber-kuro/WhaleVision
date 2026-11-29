@@ -64,15 +64,15 @@ def scores(model, rows, root, device):
     }
 
 
-def train(data, root, device, epochs=15, pretrained=True):
+def train(data, root, device, epochs=15, pretrained=True, seed=SEED):
     """Train one arm 1 model. Returns the model and its validation threshold."""
-    set_seed(SEED)
+    set_seed(seed)
     model = build_resnet18(pretrained=pretrained).to(device)
     train_loader = DataLoader(
         CandidateCropDataset(data["train"], root, training=True),
         batch_size=16,
         shuffle=True,
-        generator=torch.Generator().manual_seed(SEED),
+        generator=torch.Generator().manual_seed(seed),
     )
     val_loader = DataLoader(CandidateCropDataset(data["val"], root), batch_size=16)
     with tempfile.TemporaryDirectory() as folder:
