@@ -28,8 +28,8 @@ Crops are already centered near 0 with water variation near 1, so ImageNet mean/
 1. **Primary:** pretrained ResNet-18.
 2. **Secondary:** the same network without pretrained weights. This separates "pretrained" from
    "bigger". Run only if time allows, and report it if it is run.
-3. **Two-stage (secondary):** added 2026-11-24, after the primary script was set up and before any
-   ResNet-18 result had been seen. Run with `compare_two_stage.py`. Pretrained weights; everything
+3. **Two-stage (secondary):** added 2026-11-24 (US Central), after the primary script was set up.
+   Run with `compare_two_stage.py`. Pretrained weights; everything
    else as in arm 1 except:
    - Stage 1, "head only": every layer frozen except the new last layer, BatchNorm statistics held
      fixed, 5 epochs, learning rate 0.001.
