@@ -53,11 +53,14 @@ def pool(parts: Sequence[Mapping[str, int]]) -> dict[str, int]:
     }
 
 
-def prepare(root: Path) -> list[dict[str, Any]]:
-    """Rebuild the Experiment 1 folds, detectors, and candidates."""
+def prepare(root: Path, groups: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
+    """Rebuild the Experiment 1 folds, detectors, and candidates.
+
+    groups replaces the inferred image groups, e.g. a stricter grouping.
+    """
     images, boxes, _ = load_sources(root)
     folds = assign_splits(
-        group_images(images, boxes),
+        groups if groups is not None else group_images(images, boxes),
         {name: len(boxes[name]) for name in images},
         {str(i): 1 / FOLDS for i in range(FOLDS)},
         seed=42,
