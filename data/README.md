@@ -122,3 +122,18 @@ Results are recorded in `docs/EXPERIMENT_LOG.md`.
   UK Polar Data Centre; name and email are shared with Maxar.
 - Wilhelmina Bay features (Bamford et al., doi:10.5285/ab19aaba-12d6-44a7-89a3-7b45af0343ed):
   open, but locations in CSV, not image chips.
+
+## Extra non-whale data and credits (Experiment 3)
+
+Academic, non-commercial use only. Do not commit or share these images. Check each license again
+before publishing anything, including trained models.
+
+| Data | Use here | Credit | License or terms |
+| --- | --- | --- | --- |
+| xView | 152 boat patches (0.3 m WorldView-3) | Lam et al., 2018, [arXiv:1802.07856](https://arxiv.org/abs/1802.07856) | CC BY-NC-SA 4.0, as stated in the [xView challenge terms](https://xviewdataset.org/terms.html) |
+| ShipRSImageNet V1.1 | The boat labels, and the copy of the xView tiles we used | Zhang et al., 2021, IEEE JSTARS, [doi:10.1109/JSTARS.2021.3104230](https://doi.org/10.1109/JSTARS.2021.3104230); [repository](https://github.com/zzndream/ShipRSImageNet) | Academic use only, commercial use prohibited, per the repository |
+| Maxar Open Data | 739 sea, 458 plain-water and 16 boat patches, and the 53 hard negatives | Maxar Open Data Program | CC BY-NC 4.0 |
+
+Only ShipRSImageNet's xView images are used, not its Google Earth, Airbus or Chinese-satellite
+images. Maxar "sea" labels were made by an AI assistant by eye and have not been checked by a
+person. See `docs/HARD_NEGATIVE_PROTOCOL.md`.
