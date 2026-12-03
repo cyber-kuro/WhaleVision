@@ -132,9 +132,11 @@ between seeds.
 | 42 | Colab T4 | 230 | 12 | 14 | 238 |
 | 0 | Colab T4 | **223** | 8 | 9 | 233 |
 | 1 | Mac MPS | 224 | 7 | 6 | 228 |
+| 42 (rerun, 2026-11-28) | Colab T4 | 229 | 12 | 7 | 236 |
 
 Seed 0 per fold: whales 46, 43, 48, 44, 42; boats 2, 1, 1, 1, 4.
 Seed 1 per fold: whales 44, 44, 48, 45, 43; boats 0, 1, 1, 0, 4.
+The seed 42 models were lost from Drive and retrained on 2026-11-28 with the same settings; GPU randomness gave slightly different totals. These retrained models are the ones used in `docs/MS_DETECTOR_TEST_PROTOCOL.md`.
 
 Seed 0 missed the 224-whale line by one, so **C is not stable** by the definition above. The boat line
 of 12 was set without checking seed 42, which itself called 14 boats whale; a looser line of 20 was
