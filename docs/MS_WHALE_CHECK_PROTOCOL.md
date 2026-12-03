@@ -77,3 +77,40 @@ the tool's default settings used here, flagged only 20 of the 242 pasted whales.
 spot area in map units and drops any spot larger than its maximum (default 5 × the minimum, here
 7.5 m²; `--max_area_threshold`), which is likely smaller than most whale spots; this was not tested
 separately.
+
+### Comparison run: paper detector vs WhaleVision detector (2026-12-03, Colab T4, version C, seed 42)
+Same 242 whales, same positions, same 28 windows. Paper-detector numbers match the earlier run exactly.
+For WhaleVision, false alarms are the mean over the five fold configurations; "false alarms kept"
+gives, for each fold, how many of that fold configuration's false alarms its own fold model kept.
+
+| Site | Whales pasted | Flagged: paper / ours | Kept after filter: paper / ours | Recognized directly | False alarms: paper / ours (mean) | False alarms kept: paper / ours (folds 0–4) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Cyclone Chido | 63 | 2 / 48 | 2 / 47 | 61 | 236 / 12,858 | 0 / 0, 58, 11, 4, 28 |
+| Hurricane Ian | 45 | 5 / 33 | 5 / 33 | 43 | 57 / 19,835 | 0 / 0, 13, 0, 11, 5 |
+| Vanuatu | 18 | 0 / 15 | 0 / 12 | 17 | 0 / 17,685 | 0 / 0, 0, 0, 2, 0 |
+| Cyclone Emnati | 68 | 7 / 65 | 6 / 62 | 65 | 0 / 36,426 | 0 / 0, 0, 0, 0, 1 |
+| Great Slave Lake | 24 | 0 / 21 | 0 / 21 | 24 | 0 / 18,746 | 0 / 1, 30, 36, 12, 263 |
+| Okanagan Lake | 24 | 6 / 20 | 6 / 20 | 24 | 2 / 202 | 0 / 0, 0, 0, 0, 0 |
+| **All** | **242** | **20 (8.3%) / 202 (83.5%)** | **19 (7.9%) / 195 (80.6%)** | **234 (96.7%)** | **295 / 105,752** | **0 / 1, 101, 47, 29, 297** |
+
+WhaleVision false alarms by fold configuration (all windows): 111,036; 108,530; 102,817; 98,771;
+107,607. Across the five folds, 475 of 528,761 were kept (0.09%), a mean of 95 per configuration,
+or about 3.4 per window.
+
+Per fold, kept / flagged / pasted:
+
+| Fold | Paper | Ours |
+| --- | --- | --- |
+| 0 | 2 / 2 / 49 | 33 / 36 / 49 |
+| 1 | 5 / 5 / 49 | 45 / 45 / 49 |
+| 2 | 6 / 7 / 48 | 40 / 44 / 48 |
+| 3 | 2 / 2 / 48 | 43 / 43 / 48 |
+| 4 | 4 / 4 / 48 | 34 / 34 / 48 |
+
+**Reading:** the WhaleVision detector flagged 202 of 242 pasted whales (83.5%), against 20 (8.3%) for
+the paper tool at its default settings. It also flagged far more other spots: about 105,752 per
+configuration over the 28 windows (about 3,800 per window), against 295. The filter kept 195 of the
+202 flagged whales and 475 of 528,761 false alarms over the five folds (0.09%). End to end, that is
+195 whales (80.6%) with about 95 false alarms per configuration, against 19 whales (7.9%) with none
+for the paper tool. Most kept false alarms came from Great Slave Lake (342 of 475, 263 of them from
+fold 4) and Cyclone Chido (101). Okanagan Lake had no kept false alarms under either detector.

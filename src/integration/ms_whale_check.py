@@ -134,16 +134,16 @@ def evaluate_detector(points, whales, image_path, name, models, device, score_fo
             fa_kept.append(0)
             continue
         values = scores(model, fa_rows, Path("."), device) if fa_rows else {}
-        fa_kept.append(sum(p >= threshold for p in values.values()))
+        fa_kept.append(int(sum(p >= threshold for p in values.values())))
     whale_results = []
     for whale, hits in zip(whales, matched):
         model, threshold = models[whale["fold"]]
         rows = [{**make_row(image_path, f"{name}_w{whale['box']}_{k}", 1), "scene_id": name,
                  "x_px": float(points[k]["x_px"]), "y_px": float(points[k]["y_px"])} for k in hits]
         values = scores(model, rows, Path("."), device) if rows else {}
-        whale_results.append({"flagged": bool(hits), "kept": any(
+        whale_results.append({"flagged": bool(hits), "kept": bool(any(
             values[row["candidate_id"]] >= threshold for row in rows
-        )})
+        ))})
     return {"whales": whale_results, "flagged_points": len(points),
             "false_alarms": len(false_alarms), "false_alarms_kept_per_model": fa_kept}
 
@@ -247,7 +247,7 @@ def main():
                 model, threshold = models[fold]
                 values = scores(model, [row for _, row in entries], Path("."), device)
                 for i, row in entries:
-                    pasted[i]["recognized_directly"] = values[row["candidate_id"]] >= threshold
+                    pasted[i]["recognized_directly"] = bool(values[row["candidate_id"]] >= threshold)
             result = {"window": name, "site": window["site"], "whales": pasted,
                       "original_paper_flagged": len(original), "paper": paper,
                       "ours_by_fold": ours_by_fold,
